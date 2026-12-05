@@ -1,0 +1,371 @@
+﻿/* ===========================================================
+   SITE.CSS — Stylesheet for LoginApp
+   ===========================================================
+   Applies to: Login.aspx, Register.aspx, Dashboard.aspx
+
+   Structure:
+   1. CSS Variables (colours, sizes in one place)
+   2. Base reset
+   3. Layout (.page-wrapper, .card)
+   4. Form elements (.form-group, .form-control, .form-label)
+   5. Buttons (.btn)
+   6. Messages (.message-label, .error-text)
+   7. Links and misc
+   =========================================================== */
+
+
+/* -------------------------------------------------------
+   1. CSS VARIABLES
+   Define colours and sizes once; reuse everywhere.
+   Change one line here to update the entire app theme.
+   ------------------------------------------------------- */
+:root {
+    --primary: #4F46E5; /* Indigo — main brand colour */
+    --primary-dark: #3730A3; /* Darker indigo for hover */
+    --secondary: #6B7280; /* Gray — secondary actions */
+    --bg: #F3F4F6; /* Light gray page background */
+    --card-bg: #FFFFFF; /* White card background */
+    --text: #111827; /* Near-black body text */
+    --text-muted: #6B7280; /* Gray for subtitles/hints */
+    --border: #E5E7EB; /* Light border colour */
+    --error: #DC2626; /* Red for error messages */
+    --success: #16A34A; /* Green for success messages */
+    --radius: 10px; /* Corner roundness */
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+
+/* -------------------------------------------------------
+   2. BASE RESET
+   Remove browser default margins/paddings for consistency.
+   ------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box; /* Padding/border included in width */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh; /* Full viewport height */
+}
+
+
+/* -------------------------------------------------------
+   3. LAYOUT
+   .page-wrapper  — full-screen flexbox to center the card
+   .card          — the white rounded box holding the form
+   .wide-card     — wider version for the dashboard
+   ------------------------------------------------------- */
+.page-wrapper {
+    display: flex;
+    align-items: center; /* Vertical centering */
+    justify-content: center; /* Horizontal centering */
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px; /* Login/Register cards are narrower */
+}
+
+.wide-card {
+    max-width: 560px; /* Dashboard card is a bit wider */
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+
+/* -------------------------------------------------------
+   4. FORM ELEMENTS
+   ------------------------------------------------------- */
+
+/* Each field (label + input + error) is wrapped in .form-group */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column; /* Stack label on top of input */
+    gap: 5px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ASP.NET TextBox renders as <input>; we target it with .form-control */
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--text);
+    background: #fff;
+}
+
+    /* Blue glow when the input is focused */
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+
+/* -------------------------------------------------------
+   5. BUTTONS
+   ------------------------------------------------------- */
+.btn {
+    display: block; /* Full width */
+    width: 100%;
+    padding: 11px 0;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 22px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+    .btn:active {
+        transform: scale(0.98); /* Slight press effect */
+    }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+    }
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background: #4B5563;
+    }
+
+
+/* -------------------------------------------------------
+   6. MESSAGES AND VALIDATION
+   ------------------------------------------------------- */
+
+/* Inline red text under each field when validation fails */
+.error-text {
+    font-size: 12px;
+    color: var(--error);
+}
+
+/* Full-width message bar (success or error) */
+.message-label {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+    .message-label.error {
+        background: #FEF2F2;
+        color: var(--error);
+        border: 1px solid #FECACA;
+    }
+
+    .message-label.success {
+        background: #F0FDF4;
+        color: var(--success);
+        border: 1px solid #BBF7D0;
+    }
+
+
+/* -------------------------------------------------------
+   7. MISC
+   ------------------------------------------------------- */
+.link-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 18px;
+}
+
+    .link-text a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+/* Dashboard specific */
+.welcome-text {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.info-box {
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+/* -------------------------------------------------------
+   SEARCH BAR (ViewUsers.aspx)
+   ------------------------------------------------------- */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.search-input {
+    flex: 1; /* Takes up all remaining space */
+    margin: 0;
+}
+
+/* Search and Clear buttons are narrower than full-width */
+.search-btn {
+    width: auto !important;
+    padding: 10px 20px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------
+   USERS TABLE (ViewUsers.aspx)
+   ------------------------------------------------------- */
+.count-label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* Header */
+.grid-header th {
+    background: var(--primary);
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.grid-header th:first-child { border-radius: 7px 0 0 0; }
+.grid-header th:last-child  { border-radius: 0 7px 0 0; }
+
+/* Normal rows */
+.grid-row td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* Alternating rows */
+.grid-alt-row td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #F5F7FF;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* Edit mode row — yellow tint so it's obvious which row is being edited */
+.grid-edit-row td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #FFFBEB;
+    vertical-align: middle;
+}
+
+/* Column widths */
+.col-id       { width: 40px;  color: var(--text-muted); text-align: center; }
+.col-name     { width: 160px; font-weight: 600; }
+.col-email    { width: 200px; color: var(--primary); }
+.col-username { width: 110px; font-family: monospace; font-size: 12px; }
+.col-date     { width: 110px; color: var(--text-muted); font-size: 12px; }
+.col-actions  { width: 200px; }
+
+/* Inline edit textboxes inside the grid */
+.edit-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 13px;
+    border: 1.5px solid var(--primary);
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+}
+
+.edit-input:focus {
+    box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+}
+
+/* Action buttons (Edit, Save, Cancel, Delete) inside the grid */
+.btn-action, input.btn-action {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+    transition: opacity 0.15s;
+}
+
+.btn-action:hover { opacity: 0.85; }
+
+/* Style buttons by their text content using attribute selectors */
+input[value*="Edit"]   { background: #EEF2FF; color: var(--primary); }
+input[value*="Save"]   { background: #F0FDF4; color: var(--success); }
+input[value*="Cancel"] { background: #F9FAFB; color: var(--secondary); }
+input[value*="Delete"] { background: #FEF2F2; color: var(--error); }
